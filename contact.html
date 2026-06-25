@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cmn-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e4e7ed 0%, #d0d5e0 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 32px;
+            padding: 56px 64px;
+            max-width: 560px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card h1 {
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .contact-card .sub {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 40px;
+        }
+
+        .qr-grid {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+
+        .qr-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .qr-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 16px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+        .qr-placeholder:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .qr-item .label {
+            font-size: 16px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 40px;
+            border: 1.5px solid #007aff;
+            border-radius: 24px;
+            background: transparent;
+            color: #007aff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .back-btn:hover {
+            background: #007aff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-card">
+        <h1>联系我</h1>
+        <p class="sub">扫码添加好友，随时沟通</p>
+        <div class="qr-grid">
+            <div class="qr-item">
+                <div class="qr-placeholder" style="background-color:#34c759;">
+                    <img src="wechat-qr.png" alt="微信二维码" style="width:100%; height:100%; border-radius:16px;">
+                </div>
+                <span class="label">微信</span>
+            </div>
+            <div class="qr-item">
+                <div class="qr-placeholder" style="background-color:#007aff;">
+                    <img src="qq-qr.png" alt="QQ二维码" style="width:100%; height:100%; border-radius:16px;">
+                </div>
+                <span class="label">QQ</span>
+            </div>
+        </div>
+        <a class="back-btn" href="index.html">← 返回首页</a>
+    </div>
+</body>
+</html>

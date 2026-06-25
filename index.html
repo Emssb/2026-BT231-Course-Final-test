@@ -1,0 +1,301 @@
+<!DOCTYPE html>                          <!-- 声明文档类型为 HTML5 -->
+<html lang="cmn-Hans">                   <!-- 根元素，语言设为中文（简体） -->
+<head>                                   <!-- 头部：存放元数据和样式 -->
+    <meta charset="UTF-8">               <!-- 字符编码为 UTF-8，支持中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                         <!-- 视口设置：宽度等于设备宽度，初始缩放 1:1，适配移动端 -->
+    <title>index</title>                 <!-- 浏览器标签页标题 -->
+    <style>
+        /* ====== 1. 全局重置 ====== */
+        * {                              /* 通配选择器——选中页面所有元素 */
+            margin: 0;                   /*   清除所有元素的外边距 */
+            padding: 0;                  /*   清除所有元素的内边距 */
+            box-sizing: border-box;      /*   border-box 模式：宽高已包含 padding 和 border，布局更直观 */
+        }
+
+        /* ====== 2. 舞台容器 ====== */
+        .stage {                         /* 页面主体容器，用于居中内容 */
+            display: flex;               /*   启用弹性盒布局 */
+            flex-direction: column;      /*   主轴纵向排列，子元素从上到下堆叠 */
+            justify-content: center;     /*   主轴（纵向）居中 */
+            align-items: center;         /*   交叉轴（横向）居中 */
+            min-height: 100vh;           /*   最小高度撑满整个视口，内容多时可自动增高 */
+            background-color: #e4e7ed;   /*   浅灰色背景 */
+        }
+
+        /* ====== 3. 个人卡片 ====== */
+        .card {                          /* 白色个人信息卡片 */
+            background-color: white;     /*   白底 */
+            width: 80vw;                 /*   宽度占视口宽度的 80% */
+            height: 540px;               /*   固定高度 540px */
+            max-width: 960px;            /*   最大宽度 960px，大屏上不超宽 */
+            border-radius: 24px;         /*   大圆角，卡片更圆润 */
+            box-shadow: 0 8px 30px 8px rgba(52, 52, 52, 0.1);
+                                         /*   外阴影：水平0、垂直8、模糊30、扩散8，半透明深灰，增强立体感 */
+            display: flex;               /*   弹性盒布局，让左右子元素（图片区 + 内容区）并排 */
+            overflow: hidden;            /*   溢出裁剪，确保圆角裁掉子元素的直角 */
+        }
+
+        /* ----- 左侧图片区域 ----- */
+        .card-image {                    /* 卡片左侧图片容器 */
+            width: 50%;                  /*   占父容器宽度的一半 */
+            flex-shrink: 0;              /*   禁止缩小，保持固定比例 */
+            aspect-ratio: 1 / 1;         /*   宽高比 1:1，正方形区域 */
+            align-self: center;          /*   在交叉轴（垂直）上居中 */
+            overflow: hidden;            /*   溢出裁剪，配合圆角 */
+            background-color: #e4e7ed;   /*   图片加载前的占位背景色 */
+            margin: 28px;                /*   四周留白 28px */
+            border-radius: 16px;         /*   小圆角 */
+        }
+        
+        .card-image img {                /* 图片区域中的 <img> 标签 */
+            width: 100%;                 /*   撑满父容器宽度 */
+            height: 100%;                /*   撑满父容器高度 */
+            object-fit: cover;           /*   等比缩放并裁剪，保证填满容器不挤压变形 */
+            display: block;              /*   行内块转块级，消除图片底部间隙 */
+        }
+
+        /* ----- 右侧内容区 ----- */
+        .card-content {                  /* 卡片右侧文字信息区域 */
+            flex: 1;                     /*   弹性增长 1，占据剩余全部宽度 */
+            padding: 32px 28px 32px 0;   /*   内边距：上32 右28 下32 左0 */
+            display: flex;               /*   弹性盒布局 */
+            flex-direction: column;      /*   纵向排列子元素 */
+            justify-content: center;     /*   垂直居中 */
+            align-items: center;         /*   水平居中 */
+            gap: 16px;                   /*   子元素间距 16px */
+        }
+
+        /* ----- 头像 ----- */
+        .avatar {                        /* 圆形头像容器 */
+            width: 88px;                 /*   宽 88px */
+            height: 88px;                /*   高 88px */
+            background-color: #007aff;   /*   蓝色占位背景（图片加载前可见） */
+            border-radius: 50%;          /*   50% 圆角 → 正圆形 */
+            overflow: hidden;            /*   溢出裁剪，图片超出圆形的部分隐藏 */
+            flex-shrink: 0;              /*   禁止缩小 */
+        }
+        .avatar img {                    /* 头像中的 <img> 标签 */
+            width: 100%;                 /*   撑满 */
+            height: 100%;                /*   撑满 */
+            object-fit: cover;           /*   等比缩放裁剪，填满圆形 */
+        }
+
+        /* ----- 姓名 ----- */
+        h1 {                             /* 一级标题——姓名 */
+            font-size: 34px;             /*   字号 34px，醒目 */
+            color: #333;                 /*   深灰色文字 */
+        }
+
+        /* ----- 标签（学校）----- */
+        .tag {                           /* 学校和学院标签 */
+            font-size: 17px;             /*   字号 17px */
+            color: #007aff;              /*   蓝色文字 */
+            background-color: #ebf4ff;   /*   浅蓝色背景 */
+            display: inline-block;       /*   行内块级，宽度随内容 */
+            padding: 6px 18px;           /*   内边距：上下6 左右18 */
+            border-radius: 14px;         /*   圆角标签 */
+        }
+
+        /* ----- 个人简介 ----- */
+        .intro {                         /* 简介段落 */
+            font-size: 20px;             /*   字号 20px */
+            color: #666;                 /*   中灰色文字 */
+            line-height: 1.6;            /*   行高 1.6 倍，阅读更舒适 */
+        }
+
+        /* ----- 按钮组 ----- */
+        .card .btn-group {               /* 卡片底部两个按钮的容器 */
+            display: flex;               /*   弹性盒，按钮横向排列 */
+            gap: 12px;                   /*   按钮间距 12px */
+            margin-top: 8px;             /*   与上方简介的间距 */
+        }
+
+        .card .btn {                     /* 卡片中所有按钮的公共样式 */
+            padding: 12px 32px;          /*   内边距：上下12 左右32 */
+            border: none;                /*   去掉默认边框 */
+            border-radius: 24px;         /*   大圆角按钮 */
+            font-size: 18px;             /*   字号 18px */
+            font-weight: 500;            /*   字重 500（中等） */
+            cursor: pointer;             /*   鼠标变手型，提示可点击 */
+            transition: all 0.25s ease;  /*   所有属性变化在 0.25 秒内平滑过渡 */
+            text-decoration: none;       /*   去掉链接下划线（<a> 标签） */
+            display: inline-block;       /*   行内块级 */
+        }
+
+        .btn-primary {                   /* 主按钮——「立刻联系」 */
+            background-color: #007aff;   /*   蓝色背景 */
+            color: white;                /*   白色文字 */
+        }
+        .btn-primary:hover {             /* 主按钮悬停状态 */
+            background-color: #005bbf;   /*   悬停时加深为深蓝 */
+        }
+
+        .btn-outline {                   /* 次按钮——「了解更多」 */
+            background-color: transparent;/*   透明背景 */
+            color: #007aff;              /*   蓝色文字 */
+            border: 1.5px solid #007aff; /*   蓝色边框 1.5px */
+        }
+        .btn-outline:hover {             /* 次按钮悬停状态 */
+            background-color: #007aff;   /*   悬停时填充蓝色背景 */
+            color: #fff;                 /*   文字变白 */
+        }
+
+        /* ====== 4. 图片展示区（三张横排） ====== */
+        .image-gallery {                 /* 三张横排图片的容器 */
+            display: flex;               /*   弹性盒，图片横向排列 */
+            gap: 24px;                   /*   图片间距 24px */
+            margin-top: 32px;            /*   与上方卡片的间距 */
+        }
+
+        .image-gallery .image-box {      /* 每张图片的容器框 */
+            width: 300px;                /*   固定宽度 300px */
+            height: 200px;               /*   固定高度 200px */
+            border-radius: 12px;         /*   圆角 12px */
+            overflow: hidden;            /*   溢出裁剪，图片不超出圆角 */
+            background-color: #d0d5dd;   /*   图片加载前的灰色占位背景 */
+            flex-shrink: 0;              /*   禁止缩小 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+                                         /*   变换和阴影在 0.3 秒内平滑过渡 */
+        }
+        .image-gallery .image-box:hover {/* 图片框悬停 */
+            transform: translateY(-4px); /*   向上浮动 4px */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+                                         /*   增强阴影，突显浮起效果 */
+        }
+        .image-gallery .image-box img {  /* 图片框中的 <img> */
+            width: 100%;                 /*   撑满 */
+            height: 100%;                /*   撑满 */
+            object-fit: cover;           /*   等比缩放裁剪，填满不拉伸 */
+            display: block;              /*   消除图片底部间隙 */
+        }
+
+        /* ====== 5. 顶部导航栏 ====== */
+        .navbar {                        /* 固定在页面顶部的导航栏 */
+            position: fixed;             /*   固定定位，不随页面滚动 */
+            top: 0;                      /*   紧贴视口顶部 */
+            left: 0;                     /*   紧贴视口左侧 */
+            width: 100%;                 /*   撑满整行 */
+            background-color: rgba(255, 255, 255, 0.9);
+                                         /*   半透明白色背景（90%不透明） */
+            backdrop-filter: blur(10px); /*   背景模糊 10px，毛玻璃效果 */
+            padding: 14px 32px;          /*   内边距：上下14 左右32 */
+            display: flex;               /*   弹性盒，按钮横向排列 */
+            justify-content: flex-end;   /*   按钮靠右对齐 */
+            gap: 16px;                   /*   按钮间距 16px */
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+                                         /*   底部细微阴影，与页面内容区分 */
+            z-index: 1000;               /*   层级 1000，确保盖在其他内容之上 */
+        }
+
+        .navbar .nav-btn {               /* 导航栏中的按钮 / 链接 */
+            padding: 8px 24px;           /*   内边距：上下8 左右24 */
+            border: 1.5px solid #007aff; /*   蓝色边框 1.5px */
+            border-radius: 20px;         /*   圆角 20px */
+            font-size: 15px;             /*   字号 15px */
+            font-weight: 500;            /*   字重 500（中等） */
+            font-family: system-ui, -apple-system, sans-serif;
+                                         /*   使用系统无衬线字体，跨平台一致 */
+            cursor: pointer;             /*   鼠标变手型 */
+            background-color: transparent;/*   透明背景 */
+            color: #007aff;              /*   蓝色文字 */
+            text-decoration: none;       /*   去掉链接下划线 */
+            transition: all 0.25s ease;  /*   所有变化 0.25 秒平滑过渡 */
+        }
+        .navbar .nav-btn:hover {         /* 导航按钮悬停 */
+            background-color: #007aff;   /*   填充蓝色背景 */
+            color: #fff;                 /*   文字变白 */
+            transform: translateY(-2px); /*   向上浮动 2px */
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+                                         /*   蓝色投影，增强浮起感 */
+        }
+
+        /* ====== 6. 底部页脚 ====== */
+        .footer {                        /* 页面底部版权信息 */
+            height: 100px;               /*   固定高度 100px */
+            width: 100%;                 /*   撑满宽度 */
+            background-color: #2c3e50;   /*   深蓝灰色背景 */
+            color: #aab;                 /*   浅灰蓝色文字 */
+            display: flex;               /*   弹性盒，用于居中文字 */
+            justify-content: center;     /*   水平居中 */
+            align-items: center;         /*   垂直居中 */
+            font-size: 15px;             /*   字号 15px */
+            letter-spacing: 0.5px;       /*   字间距 0.5px，更精致 */
+            flex-shrink: 0;              /*   禁止缩小 */
+        }
+    </style>                             <!-- 样式表结束 -->
+</head>                                  <!-- 头部结束 -->
+
+<body>                                   <!-- 页面主体：所有可见内容 -->
+
+    <!-- ====== 导航栏（HTML 结构） ====== -->
+    <nav class="navbar">                 <!-- 语义化导航标签 -->
+        <a class="nav-btn" href="https://www.lyun.edu.cn/" target="_blank">龙岩学院</a>
+                                         <!-- 链接按钮：跳转龙岩学院官网，新标签页打开 -->
+        <a class="nav-btn" href="" target="_blank">了解更多</a>
+                                         <!-- 链接按钮：了解更多（占位） -->
+        <a class="nav-btn" href="contact.html" target="_blank">立刻联系</a>
+                                         <!-- 链接按钮：跳转到 contact.html 联系页 -->
+    </nav>
+
+    <!-- ====== 舞台容器 ====== -->
+    <div class="stage">                  <!-- 容器，居中卡片和图片 -->
+
+        <!-- ====== 个人卡片 ====== -->
+        <div class="card">               <!-- 白色卡片：左图右文 -->
+
+            <!-- 左侧：展示图片 -->
+            <div class="card-image">     <!-- 图片容器 -->
+                <img src="images/202309263.jpg" alt="展示图片">
+                                         <!-- 展示图片 -->
+            </div>
+
+            <!-- 右侧：文字内容 -->
+            <div class="card-content">   <!-- 内容区域 -->
+                <div class="avatar">     <!-- 圆形头像容器 -->
+                    <img src="images\默认头像.png" alt="头像">
+                                         <!-- 头像图片 -->
+                </div>
+                <h1>姓名</h1>            <!-- 姓名 -->
+                <p class="tag">龙岩学院 <span style="color: rgb(52, 62, 255);">传播与设计学院</span></p>
+                                         <!-- 标签：学校 + 学院（学院文字单独蓝色） -->
+                <p class="intro">擅长摄影和视频制作<br>喜欢美食、音乐、电影和电子游戏</p>
+                                         <!-- 个人简介，<br> 换行 -->
+                <div class="btn-group">  <!-- 按钮组 -->
+                    <a class="btn btn-primary" href="contact.html">立刻联系</a>
+                                         <!-- 主按钮：跳转联系页 -->
+                    <button class="btn btn-outline">了解更多</button>
+                                         <!-- 次按钮：了解更多 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== 三张横排图片 ====== -->
+        <div class="image-gallery">      <!-- 图片画廊容器 -->
+
+            <a href="javascript:void(0);">  <!-- 空链接，阻止页面刷新 -->
+                <div class="image-box">      <!-- 图片框 1 -->
+                    <img src="images\IMG_8442.jpg" alt="展示图片 1">
+                </div>
+            </a>
+            <a href="javascript:void(0);">
+                <div class="image-box">      <!-- 图片框 2 -->
+                    <img src="images\DSC00124.jpg" alt="展示图片 2">
+                </div>
+            </a>
+            <a href="javascript:void(0);">
+                <div class="image-box">      <!-- 图片框 3 -->
+                    <img src="images\IMG_8457.jpg" alt="展示图片 3">
+                </div>
+            </a>
+        </div>
+
+    </div>                               <!-- stage 结束 -->
+
+    <!-- ====== 底部页脚 ====== -->
+    <footer class="footer">              <!-- 语义化页脚标签 -->
+        © 2026 姓名 学号 · All Rights Reserved
+                                         <!-- 版权声明 -->
+    </footer>
+</body>                                  <!-- 主体结束 -->
+</html>                                  <!-- 文档结束 -->
